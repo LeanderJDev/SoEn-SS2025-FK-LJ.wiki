@@ -5,10 +5,11 @@ title: UML Idee
 classDiagram
     AudioFile ..> Song
     Song ..> Playlist
-    Song ..> AudioPlayer
+    AudioFile ..> AudioPlayer
     Playlist ..> UI
-    AudioPlayer ..> UI
     AudioPlayer ..> Turntable
+    AudioPlayer ..> UI
+    Turntable ..> UI
     class Song{
         +String titel
         +String album
@@ -35,7 +36,7 @@ classDiagram
         +float playbackSpeed
         +uint currentPlaybackIndex <readonly>
         +bool playing <readonly>
-        -AudioPlayer player
+        -AudioStreamPlayer player <godot>
         +Play() void <this starts audio output>
         +Pause() void <this pauses audio output>
         +Stop() void <this kills the AudioPlayer>
@@ -43,17 +44,20 @@ classDiagram
         +SetPlaybackPosition(float: position) void <position 0..1>
     }
     class Turntable {
+        -AudioPlayer audioPlayer
         -short currentLoop <max 670>
         -float radiansPosition <gets smaller the lower the loop gets>
         -float RPM = 33.3 <this could be adjusted for future features>
         -calculateSongPosition(currentLoop, radiansPosition) : float <0..1>
-        +setLoopPosition(float position) : void <0..1>
-        +StartMotor() 
-        +StopMotor()
-        +MoveArm()
-        +RestArm()
-        -LiftArm()
-        -LowerArm()
+        +setLoopPosition(float position <0..1>) : void
+        +StartMotor()  void
+        +StopMotor() void
+        +Rotate(float radians) void
+        -MoveArm(short Loop) void
+        -LiftArm() void
+        -LowerArm() void
+        +EngageArm() void
+        +ReturnArm() void
     }
     class UI{
         handles UI (not implemented in this diagram yet)
