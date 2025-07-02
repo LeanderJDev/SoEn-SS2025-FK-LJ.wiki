@@ -64,6 +64,14 @@ classDiagram
         <the following classes will be the UI>
     }
     class RecordView{
+        +int startIndex
+        +int displayCount
+        +int gapIndex
+        +Playlist playlist
+        -OnPlaylistChange() : void
+        -OnMouseClick(Vector2i cursorPosition) : void
+        -OnMouseScroll(float scrolldelta) : void
+        +GameObject itemBlueprint
     }
     RecordView --> PlaybackView
     RecordView --> PlaylistView
