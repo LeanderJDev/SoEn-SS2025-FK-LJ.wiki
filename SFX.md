@@ -19,7 +19,8 @@ Referenz für den Ablauf (nicht aus Chemnitz, aber gleiches Modell): [Youtube Vi
 Weitere SFX:
 | SFX Name  | Beschreibung |
 | --------  | ------------- |
-| flap      | Das Umklappen einer Schallplatte im Stapel  |
+| flip      | Das Umklappen einer Schallplatte im Stapel  |
+| doubleFlip      | Bei schnellem Blättern  |
 | static    | elektrisches Knistern  |
 | getRecord | Herausziehen einer Schallplatte aus dem Cover |
 | viewCover | Papiergeräusch beim Ansehen eines Albumcovers |
