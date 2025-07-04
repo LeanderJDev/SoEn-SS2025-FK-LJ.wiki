@@ -22,3 +22,4 @@ Weitere SFX:
 | flap      | Das Umklappen einer Schallplatte im Stapel  |
 | static    | elektrisches Knistern  |
 | getRecord | Herausziehen einer Schallplatte aus dem Cover |
+| viewCover | Papiergeräusch beim Ansehen eines Albumcovers |
