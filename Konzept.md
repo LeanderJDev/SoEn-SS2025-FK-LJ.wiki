@@ -1,5 +1,1 @@
-[[Engine]]
-
-[[Steuerung]]
-
-[[Musik]]
+Die Idee dieses Projekts ist es einen Musikspieler zu entwickeln. Dieser sollte die Lieder und die Playlisten im Hintergrund in Objektorientierten Datenstrukturen speichern (siehe [[UML]]). Diese werden teilweise direkt, teilweise über zwischengeschaltete Steuerungsklassen, von der grafischen Benutzeroberfläche aus gesteuert. Diese wird 3D Modelle für die Grafik nutzen. Als Eingabe nutzen wir die in Godot ([[Engine]]) eingebauten Bibliotheken. Das Audio wird der Einfachheit halber aus lokalen Dateien geladen ([[Audio]]).
