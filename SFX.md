@@ -12,7 +12,7 @@ Ablauf des Plattenspieler Startens (mit SFX Namen):
 7. Der Tonarm hebt sich von der Schallplatte (recordStop)
 8. Ein Antrieb dreht den Tonarm auf seine Halterung (returnArmMove)
 9. Der Tonarm kommt in der Halterung an (returnArmDone)
-10. Der Mechanismus stoppt, der Motor auch (returnArmStop)
+10. Nach kurzer Zeit stoppt der Mechanismus, der Motor auch (returnArmMove / returnArmStop)
 
 Referenz für den Ablauf (nicht aus Chemnitz, aber gleiches Modell): [Youtube Video](https://www.youtube.com/watch?v=wokAsNVS9Ic)
 
