@@ -20,7 +20,8 @@ Weitere SFX:
 | SFX Name  | Beschreibung |
 | --------  | ------------- |
 | flip      | Das Umklappen einer Schallplatte im Stapel  |
-| doubleFlip      | Bei schnellem Blättern  |
+| doubleFlip      | zweimal schnell aufeinanderfolgend Umblättern  |
+| fastFlip      | schnelles Umblättern  |
 | static    | elektrisches Knistern  |
 | getRecord | Herausziehen einer Schallplatte aus dem Cover |
 | viewCover | Papiergeräusch beim Ansehen eines Albumcovers |
