@@ -25,3 +25,5 @@ Weitere SFX:
 | static    | elektrisches Knistern  |
 | getRecord | Herausziehen einer Schallplatte aus dem Cover |
 | viewCover | Papiergeräusch beim Ansehen eines Albumcovers |
+
+`for f in *.wav; do ffmpeg -i "$f" -af loudnorm=I=-23:TP=-2:LRA=11 -ar 44100 -y "tmp_$f" && mv "tmp_$f" "$f"; done`
