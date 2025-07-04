@@ -15,3 +15,9 @@ Ablauf des Plattenspieler Startens (mit SFX Namen):
 10. Der Mechanismus stoppt, der Motor auch (returnArmStop)
 
 Referenz für den Ablauf (nicht aus Chemnitz, aber gleiches Modell): [Youtube Video](https://www.youtube.com/watch?v=wokAsNVS9Ic)
+
+Weitere SFX:
+| SFX Name  | Beschreibung |
+| --------  | ------------- |
+| flap      | Das Umklappen einer Schallplatte im Stapel  |
+| static    | elektrisches Knistern  |
