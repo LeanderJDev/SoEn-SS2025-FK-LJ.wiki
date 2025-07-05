@@ -3,18 +3,21 @@
 title: UML Idee
 ---
 classDiagram
-    AudioFile ..> Song
-    Song ..> Playlist
-    AudioFile ..> AudioPlayer
-    Playlist ..> UI
-    AudioPlayer ..> Turntable
-    AudioPlayer ..> UI
-    Turntable ..> UI
+    AudioFile --> Song
+    Song --> Playlist
+    AudioFile --> AudioPlayer
+    Playlist --> UI
+    AudioPlayer --> Turntable
+    AudioPlayer --> UI
+    Turntable --> UI
     class Song{
-        +String titel
-        +String album
-        +String artist
+        +string titel
+        +string album
+        +string artist
         +AudioFile audioFile
+    }
+    class MP3Parser{
+        Load(string path) : Song
     }
     class AudioFile{
         +uint audioLength
@@ -25,7 +28,7 @@ classDiagram
         +Dispose() void
     }
     class Playlist{
-        +String name
+        +string name
         -List<Song> songs
         +GetAllSongs() List<Song>
         +AddSong(song: Song) void
@@ -73,13 +76,22 @@ classDiagram
         -OnMouseScroll(float scrolldelta) : void
         +GameObject itemBlueprint
     }
-    RecordView --> PlaybackView
-    RecordView --> PlaylistView
+    RecordView --|> PlaybackView
+    RecordView --|> PlaylistView
     class PlaybackView{
+        +int playIndex
+        +Next() : void
+    }
+    class enum DrawerState{
+        visible
+        pulledOut
+        missing
     }
     class PlaylistView{
+        +enum DrawerState state
     }
     class DrawerView{
+        List<PlaylistView> drawers
     }
     class TurntableView{
     }
