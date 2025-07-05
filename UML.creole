@@ -96,3 +96,12 @@ classDiagram
     class TurntableView{
     }
 ```
+
+
+Die ganze AudioLoader Thematik muss ich nochmal bisschen durchdenken, das ist noch nicht optimal.
+Eigentlich sollte das AudioFile nämlich am besten nicht der Datentyp und der Loader sein (aus OOP Sicht)
+1. ein MP3 Parser der beim Starten des Programms die Songs mit den nötigen Metadaten versorgt.
+2. ein MP3 Loader der zu irgendeinem Zeitpunkt (?) die MP3 Datei lädt
+3. ein AudioFile als Datentyp der MP3 Datei
+4. ein WAV Converter der die MP3 Datei kurz vor dem Abspielen decodiert
+5. den Godot AudioStreamWAV als Datentyp dieser WAV Datei 
