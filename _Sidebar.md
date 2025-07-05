@@ -1,10 +1,13 @@
 # [[Dokumentation]]
 ## [[Konzept]]
-### [[Engine]]
-### [[Steuerung]]
-### [[Musik]]
-### [[UML]]
-### [[Audio]]
-### [[SFX]]
-### [[3D Grafik]]
-### [[Bibliotheken]]
+### Entwicklung
+#### [[Engine]]
+#### [[UML]]
+#### [[Bibliotheken]]
+### Benutzeroberfläche
+#### [[Steuerung]]
+#### [[3D Grafik]]
+### Tonausgabe
+#### [[Musik]]
+#### [[Audio]]
+#### [[SFX]]
