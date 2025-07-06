@@ -1,3 +1,5 @@
+Für Godot interne Klassen werden nur ausgewählte Eigenschaften und Methoden in UML übernommen. Für eine vollständige Dokumentation dieser Klassen siehe [[Godot Documentation|https://docs.godotengine.org/en/4.4/]]
+
 ```mermaid
 ---
 title: Datenstruktur, Audio und Simulation
@@ -21,28 +23,25 @@ classDiagram
 
 
     AudioPlayer --|> AudioStreamPlayer
-    AudioPlayer --> AudioStream
+    AudioPlayer --> AudioStreamWAV
     MP3Loader ..> AudioStreamWAV
     MP3Parser ..> Song
     Song ..> MP3Loader
+    Song ..> AudioStreamWAV
     Turntable --> AudioPlayer
     AudioStreamWAV --|> AudioStream
     class MP3Parser{
-        Parse(string path) Song
+        +Parse(string path) Song
     }
     class MP3Loader{
         <lädt und konvertiert MP3>
         +Load(string path) AudioStreamWAV
     }
     class AudioPlayer{
-        +AudioStream currentAudio
         +float playbackSpeed
         +uint currentPlaybackIndex <readonly>
-        +bool playing <readonly>
         -Thread audioThread;
-        +Play() void <this starts audio output>
-        +Pause() void <this pauses audio output>
-        +Stop() void <this kills the AudioPlayer>
+        +Pause() void <setzt playing false>
         +FillBuffer(uint index, uint samplesToWrite, float speed) void <synchronisiert AudioPlayer mit Turntable>
     }
     class Turntable {
@@ -62,12 +61,24 @@ classDiagram
     }
     class AudioStreamPlayer {
         <<Godot>>
+        +bool playing
+        +AudioStream stream
+        +float volumeLinear
+        +GetStreamPlayback() AudioStreamPlayback
+        +Play() void
+        +Seek() void
+        +Stop() void
     }
     class AudioStream {
         <<Godot>>
+        +getLength() float
     }
     class AudioStreamWAV {
         <<Godot>>
+        +PackedByteArray data <samples>
+        +Format format
+        +int mix_rate
+        +bool stereo
     }
 ```
 # MP3Parser lädt beim Programmstart die Metadaten von MP3 Dateien und speichert sie in einem Song
