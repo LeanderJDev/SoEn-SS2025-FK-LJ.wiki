@@ -70,15 +70,11 @@ classDiagram
         <<Godot>>
     }
 ```
-Die ganze AudioLoader Thematik muss ich nochmal bisschen durchdenken, das ist noch nicht optimal.
-Eigentlich sollte das AudioFile nämlich am besten nicht der Datentyp und der Loader sein (aus OOP Sicht)
-# MP3Parser der beim Starten des Programms die Songs mit den nötigen Metadaten versorgt.
-# MP3Loader der zu irgendeinem Zeitpunkt (?) die MP3 Datei lädt
-# AudioFile als Datentyp der MP3 Datei
-# MP3Converter der die MP3 Datei kurz vor dem Abspielen decodiert
-# AudioStreamWAV (von Godot) als Datentyp dieser WAV Datei 
+# MP3Parser lädt beim Programmstart die Metadaten von MP3 Dateien und speichert sie in einem Song
+# MP3Loader lädt beim Auflegen der Schallplatte die MP3 und konvertiert diese in Sample (WAV)
+# Die Samples werden in dem Godot Datentyp AudioStreamWAV gespeichert
 
-bzw ist es nicht so schlimm wenn man die MP3 lädt und direkt konvertiert
+Es braucht noch einen Koordinator der das Laden der Daten beim Programmstart erledigt
 
 ```mermaid
 ---
