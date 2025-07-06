@@ -104,7 +104,8 @@ classDiagram
         +int playIndex
         +Next() : void
     }
-    class enum DrawerState{
+    class DrawerState{
+        <<enumeration>>
         visible
         pulledOut
         missing
