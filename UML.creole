@@ -1,23 +1,15 @@
 ```mermaid
 ---
-title: UML Idee
+title: Datenstruktur
 ---
 classDiagram
-    AudioFile --> Song
-    Song --> Playlist
-    AudioFile --> AudioPlayer
-    Playlist --> UI
-    AudioPlayer --> Turntable
-    AudioPlayer --> UI
-    Turntable --> UI
+    Song --> AudioFile
+    Playlist --> Song
     class Song{
         +string titel
         +string album
         +string artist
         +AudioFile audioFile
-    }
-    class MP3Parser{
-        Load(string path) : Song
     }
     class AudioFile{
         +uint audioLength
@@ -33,6 +25,26 @@ classDiagram
         +GetAllSongs() List<Song>
         +AddSong(song: Song) void
         +RemoveSong(song: Song) void
+    }
+```
+
+```mermaid
+---
+title: Audio und Simulation
+---
+classDiagram
+    AudioPlayer --> AudioFile
+    Turntable --> AudioPlayer
+    class MP3Parser{
+        Load(string path) : Song
+    }
+    class AudioFile{
+        +uint audioLength
+        -AudioStreamMP3 audioMP3
+        -AudioStreamWAV audioSamples
+        +Load() void
+        +GetAudioSamples() AudioStreamWAV
+        +Dispose() void
     }
     class AudioPlayer{
         +AudioFile currentAudio
@@ -62,11 +74,14 @@ classDiagram
         +EngageArm() void
         +ReturnArm() void
     }
-    class UI{
-        handles UI (not implemented in this diagram yet)
-        <the following classes will be the UI>
-    }
-    class RecordView{
+```
+
+```mermaid
+---
+title: UI
+---
+classDiagram
+        class RecordView{
         +int startIndex
         +int displayCount
         +int gapIndex
@@ -76,8 +91,8 @@ classDiagram
         -OnMouseScroll(float scrolldelta) : void
         +GameObject itemBlueprint
     }
-    RecordView --|> PlaybackView
-    RecordView --|> PlaylistView
+    PlaybackView --|> RecordView
+    PlaylistView --|> RecordView
     class PlaybackView{
         +int playIndex
         +Next() : void
@@ -97,7 +112,6 @@ classDiagram
     }
 ```
 
-
 Die ganze AudioLoader Thematik muss ich nochmal bisschen durchdenken, das ist noch nicht optimal.
 Eigentlich sollte das AudioFile nämlich am besten nicht der Datentyp und der Loader sein (aus OOP Sicht)
 # MP3Parser der beim Starten des Programms die Songs mit den nötigen Metadaten versorgt.
@@ -105,3 +119,54 @@ Eigentlich sollte das AudioFile nämlich am besten nicht der Datentyp und der Lo
 # AudioFile als Datentyp der MP3 Datei
 # MP3Converter der die MP3 Datei kurz vor dem Abspielen decodiert
 # AudioStreamWAV (von Godot) als Datentyp dieser WAV Datei 
+
+```mermaid
+---
+title: Audio und Simulation
+---
+classDiagram
+    AudioFile --> AudioPlayer
+    Playlist --> UI
+    AudioPlayer --> Turntable
+    AudioPlayer --> UI
+    Turntable --> UI
+    class MP3Parser{
+        Load(string path) : Song
+    }
+    class AudioFile{
+        +uint audioLength
+        -AudioStreamMP3 audioMP3
+        -AudioStreamWAV audioSamples
+        +Load() void
+        +GetAudioSamples() AudioStreamWAV
+        +Dispose() void
+    }
+    class AudioPlayer{
+        +AudioFile currentAudio
+        +float playbackSpeed
+        +uint currentPlaybackIndex <readonly>
+        +bool playing <readonly>
+        -AudioStreamPlayer player <godot>
+        +Play() void <this starts audio output>
+        +Pause() void <this pauses audio output>
+        +Stop() void <this kills the AudioPlayer>
+        +SetPlaybackIndex(uint: index) void
+        +SetPlaybackPosition(float: position) void <position 0..1>
+    }
+    class Turntable {
+        -AudioPlayer audioPlayer
+        -short currentLoop <max 670>
+        -float radiansPosition <gets smaller the lower the loop gets>
+        -float RPM = 33.3 <this could be adjusted for future features>
+        -calculateSongPosition(currentLoop, radiansPosition) : float <0..1>
+        +setLoopPosition(float position <0..1>) : void
+        +StartMotor()  void
+        +StopMotor() void
+        +Rotate(float radians) void
+        -MoveArm(short Loop) void
+        -LiftArm() void
+        -LowerArm() void
+        +EngageArm() void
+        +ReturnArm() void
+    }
+```
