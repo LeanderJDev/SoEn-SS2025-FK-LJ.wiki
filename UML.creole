@@ -1,23 +1,15 @@
 ```mermaid
 ---
-title: Datenstruktur
+title: Datenstruktur, Audio und Simulation
 ---
 classDiagram
-    Song --> AudioFile
     Playlist --> Song
     class Song{
         +string titel
         +string album
         +string artist
-        +AudioFile audioFile
-    }
-    class AudioFile{
-        +uint audioLength
-        -AudioStreamMP3 audioMP3
-        -AudioStreamWAV audioSamples
-        +Load() void
-        +GetAudioSamples() AudioStreamWAV
-        +Dispose() void
+        +string mp3Path
+        +AudioStreamWAV audio <loaded on get>
     }
     class Playlist{
         +string name
@@ -26,53 +18,56 @@ classDiagram
         +AddSong(song: Song) void
         +RemoveSong(song: Song) void
     }
-```
 
-```mermaid
----
-title: Audio und Simulation
----
-classDiagram
-    AudioPlayer --> AudioFile
+
+    AudioPlayer --|> AudioStreamPlayer
+    AudioPlayer --> AudioStream
+    MP3Loader ..> AudioStreamWAV
+    MP3Parser ..> Song
+    Song ..> MP3Loader
     Turntable --> AudioPlayer
+    AudioStreamWAV --|> AudioStream
     class MP3Parser{
-        Load(string path) : Song
+        Parse(string path) Song
     }
-    class AudioFile{
-        +uint audioLength
-        -AudioStreamMP3 audioMP3
-        -AudioStreamWAV audioSamples
-        +Load() void
-        +GetAudioSamples() AudioStreamWAV
-        +Dispose() void
+    class MP3Loader{
+        <lädt und konvertiert MP3>
+        +Load(string path) AudioStreamWAV
     }
     class AudioPlayer{
-        +AudioFile currentAudio
+        +AudioStream currentAudio
         +float playbackSpeed
         +uint currentPlaybackIndex <readonly>
         +bool playing <readonly>
-        -AudioStreamPlayer player <godot>
+        -Thread audioThread;
         +Play() void <this starts audio output>
         +Pause() void <this pauses audio output>
         +Stop() void <this kills the AudioPlayer>
-        +SetPlaybackIndex(uint: index) void
-        +SetPlaybackPosition(float: position) void <position 0..1>
+        +FillBuffer(uint index, uint samplesToWrite, float speed) void <synchronisiert AudioPlayer mit Turntable>
     }
     class Turntable {
         -AudioPlayer audioPlayer
-        -short currentLoop <max 670>
-        -float radiansPosition <gets smaller the lower the loop gets>
-        -float RPM = 33.3 <this could be adjusted for future features>
-        -calculateSongPosition(currentLoop, radiansPosition) : float <0..1>
-        +setLoopPosition(float position <0..1>) : void
-        +StartMotor()  void
+        -float currentLoop <max 670, int for full loops, fractions for position along circle> 
+        -float RPM = 45 <this could be adjusted for future features>
+        -Thread turntableThread <to enable running in background>
+        -calculateSongPosition(float loop) : int <sampleIndex>
+        +StartMotor() void
         +StopMotor() void
-        +Rotate(float radians) void
-        -MoveArm(short Loop) void
+        +Rotate(float loops) void
+        -MoveArm(int loops) void
         -LiftArm() void
         -LowerArm() void
         +EngageArm() void
         +ReturnArm() void
+    }
+    class AudioStreamPlayer {
+        <<Godot>>
+    }
+    class AudioStream {
+        <<Godot>>
+    }
+    class AudioStreamWAV {
+        <<Godot>>
     }
 ```
 Die ganze AudioLoader Thematik muss ich nochmal bisschen durchdenken, das ist noch nicht optimal.
@@ -82,6 +77,8 @@ Eigentlich sollte das AudioFile nämlich am besten nicht der Datentyp und der Lo
 # AudioFile als Datentyp der MP3 Datei
 # MP3Converter der die MP3 Datei kurz vor dem Abspielen decodiert
 # AudioStreamWAV (von Godot) als Datentyp dieser WAV Datei 
+
+bzw ist es nicht so schlimm wenn man die MP3 lädt und direkt konvertiert
 
 ```mermaid
 ---
@@ -100,6 +97,8 @@ classDiagram
     }
     PlaybackView --|> RecordView
     PlaylistView --|> RecordView
+    DrawerView --> PlaylistView
+    PlaylistView --> DrawerState
     class PlaybackView{
         +int playIndex
         +Next() : void
@@ -117,5 +116,6 @@ classDiagram
         List<PlaylistView> drawers
     }
     class TurntableView{
+        +Turntable turntableSimulation
     }
 ```
