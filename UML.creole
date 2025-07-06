@@ -112,7 +112,9 @@ classDiagram
         +enum DrawerState state
     }
     class DrawerView{
-        List<PlaylistView> drawers
+        +List<PlaylistView> drawers
+        -float currentIndex
+        -OnMouseScroll(float scrolldelta) : void
     }
     class TurntableView{
         +Turntable turntableSimulation
