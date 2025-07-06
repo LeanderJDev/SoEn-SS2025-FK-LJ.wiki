@@ -50,7 +50,7 @@ classDiagram
         -float currentLoop <max 670, int for full loops, fractions for position along circle> 
         -float RPM = 45 <this could be adjusted for future features>
         -Thread turntableThread <to enable running in background>
-        -calculateSongPosition(float loop) : int <sampleIndex>
+        -calculateSongPosition(float loop) int <sampleIndex>
         +StartMotor() void
         +StopMotor() void
         +Rotate(float loops) void
@@ -93,7 +93,7 @@ classDiagram
         -OnPlaylistChange() : void
         -OnMouseClick(Vector2i cursorPosition) : void
         -OnMouseScroll(float scrolldelta) : void
-        +GameObject itemBlueprint
+        +PackedScene itemScene <kann in Godot dann instanziiert werden
     }
     PlaybackView --|> RecordView
     PlaylistView --|> RecordView
