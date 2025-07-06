@@ -93,14 +93,14 @@ classDiagram
         +int displayCount
         +int gapIndex
         +Playlist playlist
-        -OnPlaylistChange() : void
-        -OnMouseClick(Vector2 cursorPosition) : void
-        -OnMouseScroll(float scrolldelta) : void
+        -OnPlaylistChange() void
+        -OnMouseClick(Vector2 cursorPosition) void
+        -OnMouseScroll(float scrolldelta) void
         +PackedScene itemScene <kann in Godot dann instanziiert werden
     }
     class PlaybackView{
         +int playIndex
-        +Next() : void
+        +Next() void
     }
     class DrawerState{
         <<enumeration>>
@@ -114,7 +114,7 @@ classDiagram
     class DrawerView{
         +List<PlaylistView> drawers
         -float currentIndex
-        -OnMouseScroll(float scrolldelta) : void
+        -OnMouseScroll(float scrolldelta) void
     }
     class TurntableView{
         +Turntable turntableSimulation
