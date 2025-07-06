@@ -113,5 +113,10 @@ classDiagram
     }
     class TurntableView{
         +Turntable turntableSimulation
+        +OnStopButton() void
+        +OnLeftMouseDown() void <Testen ob Tonarm angeklickt wird>
+        +OnLeftMouseDrag() void <Bewege Tonarm falls angeklickt>
+        +OnRightMouseDown() void <Testen ob Plattenteller angeklickt wird>
+        +OnRightMouseDrag() void <Bewege Plattenteller falls angeklickt>
     }
 ```
