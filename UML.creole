@@ -97,6 +97,7 @@ classDiagram
     PlaybackView --> AudioPlayer
     PlaybackView --|> RecordView
     PlaylistView --|> RecordView
+    RecordView --> DragHandler 
     DrawerView --> PlaylistView
     PlaylistView --> DrawerState
     class RecordView{
@@ -126,6 +127,11 @@ classDiagram
         +List<PlaylistView> drawers
         -float currentIndex
         -OnMouseScroll(float scrolldelta) void
+    }
+    class DragHandler{
+        +List<RecordPackage> currentlyDraggedPackages
+        +Add(RecordPackage package) void
+        +event Drop(List<RecordPackage> dropping)
     }
     class TurntableView{
         +Turntable turntableSimulation
