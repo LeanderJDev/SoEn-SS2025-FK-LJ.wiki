@@ -98,6 +98,7 @@ classDiagram
     PlaybackView --|> RecordView
     PlaylistView --|> RecordView
     RecordView --> DragHandler 
+    DragHandler --> RecordView 
     DrawerView --> PlaylistView
     PlaylistView --> DrawerState
     class RecordView{
