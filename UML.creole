@@ -23,12 +23,14 @@ classDiagram
 
 
     AudioPlayer --|> AudioStreamPlayer
+    AudioPlayer --> AudioStreamGeneratorPlayback
     AudioPlayer --> AudioStreamWAV
+    TurntableAudioThread --> AudioPlayer
+    TurntableAudioThread --> Turntable
     MP3Loader ..> AudioStreamWAV
     MP3Parser ..> Song
     Song ..> MP3Loader
     Song ..> AudioStreamWAV
-    Turntable --> AudioPlayer
     AudioStreamWAV --|> AudioStream
     class MP3Parser{
         +Parse(string path) Song
@@ -38,18 +40,24 @@ classDiagram
         +Load(string path) AudioStreamWAV
     }
     class AudioPlayer{
-        +float playbackSpeed
-        +uint currentPlaybackIndex <readonly>
-        -Thread audioThread;
-        +Pause() void <setzt playing false>
-        +FillBuffer(uint index, uint samplesToWrite, float speed) void <synchronisiert AudioPlayer mit Turntable>
+        +AudioStream sample
+        -float sampleIndex
+        -int sampleRate
+        -AudioStreamGenerator generator
+        +AudioStreamGeneratorPlayback playback
+        +PlaySample(int sampleIndex)
     }
     class Turntable {
-        -AudioPlayer audioPlayer
-        -float currentLoop <max 670, int for full loops, fractions for position along circle> 
+        +float currentLoop <max 670, int for full loops, fractions for position along circle>
+        -float maxLoops
         -float RPM = 45 <this could be adjusted for future features>
-        -Thread turntableThread <to enable running in background>
+        +float currentSpeed
+        -float targetSpeed
+        +float motorRunning
+        -float acceleration
+        -float drag
         -calculateSongPosition(float loop) int <sampleIndex>
+        +SimulationStep(double delta) void
         +StartMotor() void
         +StopMotor() void
         +Rotate(float loops) void
@@ -58,6 +66,16 @@ classDiagram
         -LowerArm() void
         +EngageArm() void
         +ReturnArm() void
+    }
+    class TurntableAudioThread {
+        <<Genaue Umsetzung folgt noch>>
+        -AudioPlayer audioPlayer
+        -Turntable turntable
+        -Thread thread;
+        +Start()
+        +Pause()
+        +Stop()
+        +ScratchMethode(n)
     }
     class AudioStreamPlayer {
         <<Godot>>
@@ -68,6 +86,11 @@ classDiagram
         +Play() void
         +Seek() void
         +Stop() void
+    }
+    class AudioStreamGeneratorPlayback {
+        <<Godot>>
+        +GetFramesAvailable() int
+        +PushFrame(frames: Vector2) void
     }
     class AudioStream {
         <<Godot>>
