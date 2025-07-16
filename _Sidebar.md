@@ -1,6 +1,6 @@
 # [[Dokumentation]]
 ---
-# [[Konzept]]
+# 1. [[Konzept]]
 ## Entwicklung
 ### [[Engine]]
 ### [[UML]]
@@ -12,3 +12,5 @@
 ### [[Musik]]
 ### [[Audio]]
 ### [[SFX]]
+# 2. [[Durchführung]]
+## [[Prototyp-Phase]]
