@@ -13,6 +13,7 @@ Arm bewegen zum Vor-/Zurückspulen
 
 Playlists sind Plattenkisten:
 mit Drag&Drop werden Songs hinzugefügt/entfernt (Mülleimer)
+Drag des Covers verschiebt Song in Playlist, Drag der Schallplatte ermöglicht Duplizieren des Songs
 
 Rechts Plattenkiste aktueller Playlist:
 Durchscrollen blättert durch die Schallplatten durch
