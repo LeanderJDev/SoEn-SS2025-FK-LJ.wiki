@@ -1,0 +1,1 @@
+Das Projekt wird kooperativ (leider weniger kollaborativ) über GitHub entwickelt. Im Folgenden sind einige wichtige Punkte dargelegt
