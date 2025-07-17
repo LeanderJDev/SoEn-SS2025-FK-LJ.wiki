@@ -6,12 +6,16 @@ title: Datenstruktur, Audio und Simulation
 ---
 classDiagram
     Playlist --> Song
+    MusicCollection --> Playlist
+    MusicCollection ..> SongLoader
+    SongLoader ..> Song
+    SongLoader ..> MP3Parser
     class Song{
         +string titel
         +string album
         +string artist
         +string mp3Path
-        +AudioStreamWAV audio <loaded on get>
+        +AudioStreamWAV audio <load on get>
     }
     class Playlist{
         +string name
@@ -20,13 +24,29 @@ classDiagram
         +AddSong(song: Song) void
         +RemoveSong(song: Song) void
     }
+    class SongLoader {
+        -LoadSong(string path) Song
+        -LoadSongs(string path) List<Song>
+    }
+    class MusicCollection {
+        -List<Playlist> userPlaylists
+        -Playlist wholeCollection
+        +GetPlaylist(string name) Playlist
+        +GetAllPlaylists() List<Playlist>
+        +AddPlaylist(Playlist playlist) void
+        +RemovePlaylist(Playlist playlist) void
+        +_Ready() void <Godot, wird beim Start aufgerufen>
+        <Ruft beim Start SongLoader auf, um wholeCollection zu erstellen>
+    }
 
 
     AudioPlayer --|> AudioStreamPlayer
     AudioPlayer --> AudioStreamGeneratorPlayback
+    AudioPlayer --> AudioStreamGenerator
     AudioPlayer --> AudioStreamWAV
-    TurntableAudioThread --> AudioPlayer
-    TurntableAudioThread --> Turntable
+    TurntableAudioManager --> AudioPlayer
+    TurntableAudioManager --> Turntable
+    TurntableAudioManager --> Song
     MP3Loader ..> AudioStreamWAV
     MP3Parser ..> Song
     Song ..> MP3Loader
@@ -39,43 +59,52 @@ classDiagram
         <lädt und konvertiert MP3>
         +Load(string path) AudioStreamWAV
     }
-    class AudioPlayer{
-        +AudioStream sample
+    class AudioPlayer {
+        -AudioStream sample
+        -AudioStreamGenerator generator
+        -AudioStreamGeneratorPlayback playback
         -float sampleIndex
         -int sampleRate
-        -AudioStreamGenerator generator
-        +AudioStreamGeneratorPlayback playback
+        +int SampleLength <readonly>
+        +SetSample(AudioStreamWAV sample) void
         +PlaySample(int sampleIndex)
     }
     class Turntable {
-        +float currentLoop <max 670, int for full loops, fractions for position along circle>
+        -float currentLoop <max 670, int for full loops, fractions for position along circle>
         -float maxLoops
         -float RPM = 45 <this could be adjusted for future features>
-        +float currentSpeed
+        -float currentSpeed
         -float targetSpeed
-        +float motorRunning
+        -float motorRunning
         -float acceleration
         -float drag
+        +float CurrentLoop <readonly>
+        +float IsMotorRunning <readonly>
         -calculateSongPosition(float loop) int <sampleIndex>
         +SimulationStep(double delta) void
         +StartMotor() void
         +StopMotor() void
+        +ToggleMotor() void
+        +SetMotorState(bool enabled) void
+        +ChangeMotorSpeed(float delta) void
         +Rotate(float loops) void
-        -MoveArm(int loops) void
+        +MoveArm(float position) void <position 0..1>
+        +Scratch(float deltaLoop, float scratchSpeed) void
         -LiftArm() void
         -LowerArm() void
         +EngageArm() void
         +ReturnArm() void
+        +BoostSpeed(float fraction) void <Addiert fraction des targetSpeed auf currentSpeed, ist beim Scratchen sinnvoll>
     }
-    class TurntableAudioThread {
-        <<Genaue Umsetzung folgt noch>>
+    class TurntableAudioManager {
         -AudioPlayer audioPlayer
         -Turntable turntable
-        -Thread thread;
-        +Start()
-        +Pause()
-        +Stop()
-        +ScratchMethode(n)
+        -Song currentSong
+        -Thread thread
+        -bool threadRunning
+        +Turntable Turntable <readonly>
+        +PlaySong(Song song) void
+        -ThreadLoop() void
     }
     class AudioStreamPlayer {
         <<Godot>>
@@ -86,6 +115,11 @@ classDiagram
         +Play() void
         +Seek() void
         +Stop() void
+    }
+    class AudioStreamGenerator {
+        <<Godot>>
+        +float MixRate
+        +float BufferLength
     }
     class AudioStreamGeneratorPlayback {
         <<Godot>>
@@ -115,14 +149,15 @@ Es braucht noch einen Koordinator der das Laden der Daten beim Programmstart erl
 title: UI
 ---
 classDiagram
-    Turntable --> AudioPlayer
+    TurntableView --> TurntableAudioManager
     TurntableView --> Turntable
-    PlaybackView --> AudioPlayer
+    PlaybackView --> TurntableAudioManager
     PlaybackView --|> RecordView
     PlaylistView --|> RecordView
     RecordView --> DragHandler 
     DragHandler --> RecordView 
     DrawerView --> PlaylistView
+    DrawerView ..> MusicCollection
     PlaylistView --> DrawerState
     class RecordView{
         +int startIndex
@@ -158,20 +193,23 @@ classDiagram
         +event Drop(List<RecordPackage> dropping)
     }
     class TurntableView{
-        +Turntable turntableSimulation
+        +TurntableAudioManager turntableAudioManager
+        +Turntable turntable = turntableAudioManager.turntable
         -OnStopButton(bool state) void
         -OnLeftMouseDown(Vector2 position) void <Testen ob Tonarm angeklickt wird>
         -OnLeftMouseDrag(Vector2 newPosition) void <Bewege Tonarm falls angeklickt>
         -OnRightMouseDown(Vector2 position) void <Testen ob Plattenteller angeklickt wird>
         -OnRightMouseDrag(Vector2 newPosition) void <Bewege Plattenteller falls angeklickt>
     }
-    class AudioPlayer {
+    class TurntableAudioManager {
         <<Datenstruktur, Audio und Simulation>>
     }
     class Turntable {
         <<Datenstruktur, Audio und Simulation>>
     }
-
+    class MusicCollection {
+        <<Datenstruktur, Audio und Simulation>>
+    }
 ```
 
 Schön wäre noch eine bessere Kapselung des PlaybackViews vom AudioPlayer / Turntable etc. So könnte man dann nämlich sehr modular weitere TurtableViews hinzufügen und die über einen PlaybackView steuern. Dabei wird es natürlich schwieriger mit der Next() Funktion, deswegen habe ich das eben auch noch nicht geändert
