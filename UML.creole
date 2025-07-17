@@ -142,8 +142,6 @@ classDiagram
 # MP3Loader lädt beim Auflegen der Schallplatte die MP3 und konvertiert diese in Sample (WAV)
 # Die Samples werden in dem Godot Datentyp AudioStreamWAV gespeichert
 
-Es braucht noch einen Koordinator der das Laden der Daten beim Programmstart erledigt
-
 ```mermaid
 ---
 title: UI
@@ -167,7 +165,7 @@ classDiagram
         -OnPlaylistChange() void
         -OnMouseClick(Vector2 cursorPosition) void
         -OnMouseScroll(float scrolldelta) void
-        +PackedScene itemScene <kann in Godot dann instanziiert werden
+        +PackedScene itemScene <kann in Godot dann instanziiert werden>
     }
     class PlaybackView{
         +int playIndex
@@ -190,7 +188,7 @@ classDiagram
     class DragHandler{
         +List<RecordPackage> currentlyDraggedPackages
         +Add(RecordPackage package) void
-        +event Drop(List<RecordPackage> dropping)
+        +Drop(List<RecordPackage> dropping) event
     }
     class TurntableView{
         +TurntableAudioManager turntableAudioManager
@@ -213,3 +211,7 @@ classDiagram
 ```
 
 Schön wäre noch eine bessere Kapselung des PlaybackViews vom AudioPlayer / Turntable etc. So könnte man dann nämlich sehr modular weitere TurtableViews hinzufügen und die über einen PlaybackView steuern. Dabei wird es natürlich schwieriger mit der Next() Funktion, deswegen habe ich das eben auch noch nicht geändert
+
+Man könnte außerdem noch den Manager als Fassade des Turntable implementieren, aber das halte ich hier nicht für sinnvoll.
+
+Für eine noch bessere Trennung könnten außerdem Interfaces zur Kommunikation zwischen UI und Daten/Simulation dienen. Das vereinfacht auch das Testen.
