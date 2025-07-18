@@ -65,6 +65,7 @@ classDiagram
         -AudioStreamGeneratorPlayback playback
         -float sampleIndex
         -int sampleRate
+        -Vector2[] samples
         +int SampleLength <readonly>
         +SetSample(AudioStreamWAV sample) void
         +PlaySample(int sampleIndex)
