@@ -73,14 +73,14 @@ classDiagram
     class Turntable {
         -float currentLoop <max 670, int for full loops, fractions for position along circle>
         -float maxLoops
-        -float RPM = 45 <this could be adjusted for future features>
+        -float motorSpeed = 45 <this could be adjusted for future features>
         -float currentSpeed
         -float targetSpeed
-        -float motorRunning
-        -float acceleration
+        -bool motorRunning
+        -float motorAcceleration
         -float drag
         +float CurrentLoop <readonly>
-        +float IsMotorRunning <readonly>
+        +bool IsMotorRunning <readonly>
         -calculateSongPosition(float loop) int <sampleIndex>
         +SimulationStep(double delta) void
         +StartMotor() void
