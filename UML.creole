@@ -11,16 +11,20 @@ classDiagram
     SongLoader ..> Song
     SongLoader ..> MP3Parser
     class Song{
-        +string titel
-        +string album
-        +string artist
-        +string mp3Path
-        +AudioStreamWAV audio <load on get>
+        +string Titel
+        +string Album
+        +string Artist
+        +string MP3Path
+        -AudioStreamWav audio
+        +AudioStreamWav Audio <load on get>
+        +Song(name, album, artist, mp3Path, audioStream = null)
+        +LoadAudio() void
+        +DisposeAudio() void
     }
     class Playlist{
         +string name
         -List<Song> songs
-        +GetAllSongs() List<Song>
+        +GetAllSongs() ImmutableArray<Song>
         +AddSong(song: Song) void
         +RemoveSong(song: Song) void
     }
@@ -43,23 +47,23 @@ classDiagram
     AudioPlayer --|> AudioStreamPlayer
     AudioPlayer --> AudioStreamGeneratorPlayback
     AudioPlayer --> AudioStreamGenerator
-    AudioPlayer --> AudioStreamWAV
+    AudioPlayer --> AudioStreamWav
     TurntableAudioManager --> AudioPlayer
     TurntableAudioManager --> Turntable
     TurntableAudioManager --> ITurntable
     TurntableAudioManager --> Song
     Turntable --|> ITurntable
-    MP3Loader ..> AudioStreamWAV
+    MP3Loader ..> AudioStreamWav
     MP3Parser ..> Song
     Song ..> MP3Loader
-    Song ..> AudioStreamWAV
-    AudioStreamWAV --|> AudioStream
+    Song ..> AudioStreamWav
+    AudioStreamWav --|> AudioStream
     class MP3Parser{
         +Parse(string path) Song
     }
     class MP3Loader{
         <lädt und konvertiert MP3>
-        +Load(string path) AudioStreamWAV
+        +Load(string path) AudioStreamWav
     }
     class AudioPlayer {
         -AudioStream sample
@@ -69,12 +73,17 @@ classDiagram
         -int sampleRate
         -Vector2[] samples
         +int SampleLength <readonly>
-        +SetSample(AudioStreamWAV sample) void
+        +int SampleRate <readonly>
+        +int FramesAvailable <readonly>
+        +SetSample(AudioStreamWav sample) void
         +PlaySample(int sampleIndex)
+        +_Ready() void <Godot>
     }
     class ITurntable {
         <<interface>>
 		+float CurrentLoop;
+        +float CurrentSpeed;
+        +float MaxLoops;
 		+bool IsMotorRunning;
 
 		+StartMotor()void
@@ -97,8 +106,11 @@ classDiagram
         -float motorAcceleration
         -float drag
         +float CurrentLoop <readonly>
+        +float CurrentSpeed <readonly>
+        +float MaxLoops <readonly>
         +bool IsMotorRunning <readonly>
-        -calculateSongPosition(float loop) int <sampleIndex>
+        +SetMaxLoops(float songLength) void
+        +GetCurrentSongPosition(float loop) float <0..1>
         +SimulationStep(double delta) void
         +StartMotor() void
         +StopMotor() void
@@ -117,8 +129,9 @@ classDiagram
         -Thread thread
         -bool threadRunning
         +ITurntable Turntable <readonly>
-        +PlaySong(Song song) void
+        +SetSong(Song song) void
         -ThreadLoop() void
+        +_Ready() void <Godot>
     }
     class AudioStreamPlayer {
         <<Godot>>
@@ -144,7 +157,7 @@ classDiagram
         <<Godot>>
         +getLength() float
     }
-    class AudioStreamWAV {
+    class AudioStreamWav {
         <<Godot>>
         +PackedByteArray data <samples>
         +Format format
@@ -154,7 +167,9 @@ classDiagram
 ```
 # MP3Parser lädt beim Programmstart die Metadaten von MP3 Dateien und speichert sie in einem Song
 # MP3Loader lädt beim Auflegen der Schallplatte die MP3 und konvertiert diese in Sample (WAV)
-# Die Samples werden in dem Godot Datentyp AudioStreamWAV gespeichert
+# Die Samples werden in dem Godot Datentyp AudioStreamWav gespeichert
+
+ Konstruktor von Song für bessere Lesbarkeit eingekürzt (Keine Datentypen)
 
 ```mermaid
 ---
