@@ -7,3 +7,5 @@ Dabei ging es darum wie genau die Schallplatten angeordnet sind und wie mit dies
 2. Audio Prototyp
 Hierbei ging es um die Möglichkeit digitales Audio analog erscheinen zu lassen
 Dabei wurde auch schon eine Plattenspielersimulation getestet
+
+Mithilfe der Prototypen konnten wir iterativ das UML Diagramm überarbeiten
