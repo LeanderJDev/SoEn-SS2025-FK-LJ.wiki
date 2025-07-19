@@ -5,6 +5,7 @@
 ### [[Engine]]
 ### [[UML]]
 ### [[Bibliotheken]]
+### [[Datenstrukturen]]
 ## Benutzeroberfläche
 ### [[Steuerung]]
 ### [[3D Grafik]]
@@ -14,4 +15,5 @@
 ### [[SFX]]
 # 2. [[Durchführung]]
 ## [[Prototyp-Phase]]
+## [[Implementierungs-Phase]]
 ## [[Nutzung von LLMs]]
