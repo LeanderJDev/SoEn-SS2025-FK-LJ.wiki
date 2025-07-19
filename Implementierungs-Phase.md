@@ -1,0 +1,1 @@
+Als die Prototypen so weit funktionierten, haben wir begonnen die Prototypen mit der ordentlichen Klassenstruktur aus dem UML in unser Hauptprojekt zu übernehmen. Dabei mussten wir trotzdem noch einige Anpassungen am UML machen
