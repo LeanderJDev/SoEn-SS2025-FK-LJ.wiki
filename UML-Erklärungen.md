@@ -1,3 +1,5 @@
+Das stellt in diesem halb-fertigen Zustand unsere API Dokumentation dar. Wäre das Projekt tatsächlich vollständig und gut implementiert, hätten wir eher ein Framework wie Doxygen oder ähnliches verwendet
+
 ### interface IItem
 Interface für für alles, was in einem View repräsentiert werden kann.
 
@@ -73,4 +75,53 @@ Eine View, der alles löscht, was er bekommt. (Nicht fertig)
 Eine Art Singelton (da es nur eine Instanz in der Godot main scene geben sollte), der verantworlich ist, auf Kommando der Maus, Item von View zu View zu tragen.
 
 ### class TurntableView
-Ein View, der RecordPackages annimmt und abspielt. Aus zeitgründen sieht hier die tatsächliche Implementierung wesentlich anders aus.
+Ein View, der RecordPackages annimmt und abspielt und die Godot Events sowie Input an den TurntableController weiterreicht. Aus Zeitgründen sieht hier die tatsächliche Implementierung wesentlich anders aus.
+
+### class TurntableController
+Eine Klasse, die vom TurntableView aufgerufen wird und den Turntable sowie den AudioPlayer über deren Interfaces steuert. Hilft beim trennen von UI und Daten/Simulation
+
+### class Song
+Eine Klasse, die alle Daten zu einem einzelnen Song speichert und Methoden zum Laden und Entladen des Audios mit dem MP3Loader bereitstellt
+Die Daten sind:
+- Titel
+- Album
+- Artist
+- Length
+- MP3-Pfad
+- CoverImage
+
+### class Playlist
+Eine Klasse, die mehrere Songs speichern kann
+
+### class SongLoader
+Eine statische Klasse, die über eine Methode alle MP3 Dateien im SpecialFolder.MyMusic (plattformübergreifend) als Songs lädt
+
+### class MusicCollection
+Klasse vom Typ IPlaylistDirectory, die alle erstellten Playlisten speichert und am Anfang auch den SongLoader aufruft um die Bibliothek zu laden
+
+### class MP3Parser
+Statische Klasse, die TagLib nutzt um Metadaten aus den IDv3 Tags von MP3 Dateien zu laden und als Song bereitzustellen 
+
+### class MP3Loader
+Nutzt einen Prozess um mit ffmpeg ein MP3 in eine temporäre WAV Datei zu konvertieren und diese dann als AudioStreamWav zu laden
+
+### interface IAudioPlayer
+Interface zu wichtigen public Eigenschaften des AudioPlayer. nicht im UML, hat sich aber beim ViewDevelopment als sinnvoll bewiesen
+### class AudioPlayer
+Klasse, die vom AudioStreamPlayer erbt und die Audio Ausgabe Schnittstelle des TurntableAudioManager ist
+### interface ITurntable 
+Interface für die public Methoden und Eigenschaften des Turntables
+### class Turntable 
+Klasse, die einen Schallplattenspieler möglichst realistisch simuliert und so das Abspielen der Samples kontrolliert
+### class TurntableAudioManager 
+Klasse, die den Turntable und den AudioPlayer in einem Thread kombiniert, um möglichst Realtime das Audio abzuspielen und es auch im Hintergrund laufen zu haben. Im Thread wird der Turntable pro Sample mit einem Timestep von 1/Samplerate simuliert um die Synchronisierung nicht zu verlieren. So kann selbst das Scratchen noch gut stattfinden
+### class AudioStreamPlayer 
+Godot-eigene Klasse, die ein AudioStreamPlayback abspielt und über die Godot Implementierungen an den System Audiobus sendet
+### class AudioStreamGenerator 
+Godot-eigene Klasse, die Realtime aus einzelnen Sampeln einen abspielbaren AudioStream generieren kann
+### class AudioStreamGeneratorPlayback 
+Godot-eigene Klasse, die das Playback eines AudioStreamGenerators ermöglicht
+### class AudioStream 
+Godot-eigene Klasse, die Audiodaten speichern kann
+### class AudioStreamWav
+Godot-eigene Klasse basierend auf AudioStream, die spezielle Funktionalität für WAV bereitstellt. Beispielsweise unterschiedliche Compressions Modi oder eine LoadFromFile Methode
