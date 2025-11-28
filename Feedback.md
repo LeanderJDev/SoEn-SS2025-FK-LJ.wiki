@@ -1,9 +1,9 @@
 ## Umsetzung
-Keine Tests, nur CI
-Keine Kommentare im Code
-Duplizierten Code
-Nicht Lauffähig?
-Magic Numbers
+- Keine Tests, nur CI
+- Keine Kommentare im Code
+- Duplizierten Code
+- Nicht Lauffähig?
+- Magic Numbers
 
 ## Entwurf
 Einige Ideen erkennbar
